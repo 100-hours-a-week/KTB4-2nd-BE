@@ -22,7 +22,7 @@ API 서버는 인증·권한 검증과 데이터 처리를, 별도 WebSocket 서
 
 ## 디렉터리 구조
 
-주요 경로를 발췌했습니다. 도메인별로 요청 처리·업무 로직·데이터 접근을 나눕니다. `event`는 작업 요청·결과와 상태 변경을 정의하고, `event/handler`는 후속 처리를 담당합니다.
+주요 경로를 발췌했습니다. 도메인별로 요청 처리·업무 로직·데이터 접근을 나눕니다.
 
 ```text
 yeodam-be/
@@ -48,10 +48,10 @@ yeodam-be/
 
 | 과제 | 적용한 방법 |
 | --- | --- |
-| 사진 처리·AI 연동의 비동기화 | 사진 변환·AI 분석 요청을 Outbox와 Kafka로 전달하고, 접수와 완료 상태를 구분합니다. [코드](./src/main/java/com/yeodam/yeodambe/trip/service/AttachmentConversionEnqueueService.java) |
-| 사진 목록 조회·캐시 | Redis에 조회 응답을 캐시하고, 동일 요청 병합과 분산 락으로 캐시 재생성 시 요청 집중을 제어합니다. [코드](./src/main/java/com/yeodam/yeodambe/trip/service/TripAttachmentResponseCacheService.java) |
-| 공유 앨범의 동시 편집 | 앨범 단위 분산 락과 요청 식별자를 사용해 동시 수정과 중복 요청을 제어합니다. [코드](./src/main/java/com/yeodam/yeodambe/trip/service/TripEditCommandService.java) |
-| 스토리 본문 저장 | 글·사진 블록은 MongoDB에, 소유권과 생성 상태 등 메타데이터는 MySQL에 저장합니다. [코드](./src/main/java/com/yeodam/yeodambe/story/service/StoryContentStorageService.java) |
+| 사진 처리·AI 연동의 비동기화 | 사진 변환·AI 분석 요청을 Outbox와 Kafka로 전달하고, 접수와 완료 상태를 구분합니다.  |
+| 사진 목록 조회·캐시 | Redis에 조회 응답을 캐시하고, 동일 요청 병합과 분산 락으로 캐시 재생성 시 요청 집중을 제어합니다.  |
+| 공유 앨범의 동시 편집 | 앨범 단위 분산 락과 요청 식별자를 사용해 동시 수정과 중복 요청을 제어합니다. |
+| 스토리 본문 저장 | 글·사진 블록은 MongoDB에, 소유권과 생성 상태 등 메타데이터는 MySQL에 저장합니다.  |
 
 ## 실행·테스트
 
